@@ -1,0 +1,353 @@
+:root {
+  color-scheme: dark;
+  --bg: #080b12;
+  --panel: #111827;
+  --panel-soft: #162033;
+  --line: #293448;
+  --text: #e5edf9;
+  --muted: #8da0bd;
+  --green: #19b37a;
+  --red: #ef5350;
+  --blue: #4f8cff;
+  --amber: #f5b84b;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --panel-soft: #eef4fb;
+  --line: #d7e0ec;
+  --text: #172033;
+  --muted: #65748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.terminal-shell {
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.terminal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.market-header {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(6, minmax(120px, 1fr));
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 14px;
+}
+
+.metric,
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.metric {
+  padding: 12px;
+}
+
+.metric span,
+.label,
+.table th {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+}
+
+.symbol-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.symbol-logo {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 8px;
+  background: #24395f;
+  color: #cfe2ff;
+  font-weight: 800;
+}
+
+.terminal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 14px;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.chart {
+  min-height: 520px;
+}
+
+.chart-canvas {
+  width: 100%;
+  height: 430px;
+  padding: 16px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.axis-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.side-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0b1220;
+}
+
+.segmented button,
+.primary-action,
+.ghost-action {
+  min-height: 38px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.segmented .active-buy {
+  background: rgba(25, 179, 122, 0.18);
+  color: #7de0ba;
+}
+
+.segmented .active-sell {
+  background: rgba(239, 83, 80, 0.18);
+  color: #ffaaa8;
+}
+
+.ticket-body {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field input,
+.field select {
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0b1220;
+  color: var(--text);
+  padding: 0 10px;
+}
+
+.order-summary {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0b1220;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.primary-action {
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+}
+
+.ghost-action {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.book {
+  padding: 12px;
+}
+
+.book-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  position: relative;
+  min-height: 26px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.depth {
+  position: absolute;
+  inset: 3px 0;
+  border-radius: 4px;
+  opacity: 0.16;
+}
+
+.ask .depth {
+  right: 0;
+  left: auto;
+  background: var(--red);
+}
+
+.bid .depth {
+  background: var(--green);
+}
+
+.book-row span {
+  position: relative;
+}
+
+.price-up {
+  color: var(--green);
+}
+
+.price-down {
+  color: var(--red);
+}
+
+.portfolio-grid {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+}
+
+.allocation {
+  display: grid;
+  gap: 8px;
+}
+
+.allocation-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #0b1220;
+}
+
+.allocation-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .market-header,
+  .terminal-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.login-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-panel {
+  display: grid;
+  width: min(420px, 100%);
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 24px;
+}
+
+.login-panel h1,
+.login-panel p {
+  margin: 0;
+}
+
+.login-panel p {
+  color: var(--muted);
+}
